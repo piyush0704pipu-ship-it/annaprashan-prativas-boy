@@ -1,0 +1,420 @@
+.poem-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100svh;
+  padding: clamp(2.25rem, 6vh, 4.5rem) clamp(0.75rem, 3.5vw, 1.5rem) clamp(3.25rem, 8vh, 5.25rem);
+  z-index: 2;
+}
+
+.poem-frame-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(94vw, 520px);
+}
+
+/* Container-query context scales Bengali calligraphy 1:1 with the ornate golden arch */
+.poem-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 576 / 1024;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: #fef4db;
+  box-shadow:
+    0 26px 64px -22px rgba(105, 58, 12, 0.3),
+    0 8px 24px -10px rgba(105, 58, 12, 0.16),
+    inset 0 0 0 1px rgba(199, 154, 59, 0.38);
+  isolation: isolate;
+}
+
+/* Soft base image slices share one cached JPEG (poem-bg-clean.jpg) */
+.poem-bg-slice {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.poem-bg-slice > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Golden ambient warmth gently pulsing behind Lord Ganesha (no blend-mode flicker) */
+.poem-ganesha-aura {
+  position: absolute;
+  left: 34%;
+  top: 1.5%;
+  width: 32%;
+  height: 18%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 232, 152, 0.24) 0%,
+    rgba(247, 200, 102, 0.1) 46%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Subtle warm metallic glints softly breathing over the hanging brass bells */
+.poem-bell-glint {
+  position: absolute;
+  width: 5.5%;
+  height: 3.1%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 212, 0.56) 0%,
+    rgba(231, 196, 98, 0.14) 52%,
+    transparent 78%
+  );
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* Extracted crisp transparent decorative overlays */
+.poem-decor {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.poem-decor > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+.poem-decor--symbol {
+  z-index: 7;
+  transform-origin: 50% 42%;
+}
+
+.poem-decor--leaf-left {
+  z-index: 8;
+  transform-origin: 0% 80%;
+}
+
+.poem-decor--leaf-right {
+  z-index: 8;
+  transform-origin: 100% 80%;
+}
+
+/* Moderate organic wind sway on banana leaves (tips move more than fixed stems, zero distortion!) */
+.poem-leaf-sway--left {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0% 84%;
+  backface-visibility: hidden;
+  animation: poem-leaf-sway-left 6.2s cubic-bezier(0.42, 0, 0.58, 1) 2.75s infinite;
+}
+
+.poem-leaf-sway--right {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 100% 84%;
+  backface-visibility: hidden;
+  animation: poem-leaf-sway-right 7.4s cubic-bezier(0.42, 0, 0.58, 1) 2.95s infinite;
+}
+
+@keyframes poem-leaf-sway-left {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  28% {
+    transform: rotate(4.0deg);
+  }
+  56% {
+    transform: rotate(-1.9deg);
+  }
+  78% {
+    transform: rotate(2.6deg);
+  }
+}
+
+@keyframes poem-leaf-sway-right {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-3.7deg);
+  }
+  58% {
+    transform: rotate(2.0deg);
+  }
+  80% {
+    transform: rotate(-2.4deg);
+  }
+}
+
+/* Gentle continuous hanging breeze on the 6 top marigold garlands & brass bells (fixed top attachment) */
+.poem-garland-pendulum {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.poem-garland-pendulum > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+.poem-garland-pendulum--a {
+  backface-visibility: hidden;
+  animation: poem-bell-breeze-a 5.6s cubic-bezier(0.42, 0, 0.58, 1) 2.95s infinite;
+}
+
+.poem-garland-pendulum--b {
+  backface-visibility: hidden;
+  animation: poem-bell-breeze-b 6.4s cubic-bezier(0.42, 0, 0.58, 1) 3.2s infinite;
+}
+
+@keyframes poem-bell-breeze-a {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(0.62deg);
+  }
+  72% {
+    transform: rotate(-0.5deg);
+  }
+}
+
+@keyframes poem-bell-breeze-b {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  36% {
+    transform: rotate(-0.58deg);
+  }
+  74% {
+    transform: rotate(0.48deg);
+  }
+}
+
+/* Editable Bengali Calligraphic Poem strictly inside the clear central cream arch */
+.poem-overlay {
+  position: absolute;
+  left: 11.5%;
+  right: 11.5%;
+  top: 20.6%;
+  height: 42.4%;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: auto;
+  padding-inline: 1cqw;
+}
+
+.poem-stanzas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.poem-stanza {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+}
+
+/* First stanza narrows softly between the left/right red Bengali symbols (y=198..310) */
+.poem-stanza--top {
+  padding-inline: 11cqw;
+}
+
+.poem-line {
+  display: block;
+  width: 100%;
+  font-family: var(--poem-font, var(--font-calligraphy));
+  font-size: var(--poem-size, 3.18cqw);
+  line-height: var(--poem-leading, 1.46);
+  color: var(--poem-color, #8d1912);
+  font-weight: 400;
+  white-space: nowrap;
+  text-shadow:
+    0 1px 0 rgba(255, 248, 228, 0.7),
+    0 2px 8px rgba(138, 30, 18, 0.1);
+}
+
+.poem-signature-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.15cqw;
+  width: 100%;
+}
+
+.poem-signature-rule {
+  width: 22cqw;
+  height: 1px;
+  margin-bottom: 0.75cqw;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(199, 154, 59, 0.78),
+    transparent
+  );
+  transform-origin: center;
+}
+
+.poem-signature {
+  display: block;
+  font-family: var(--poem-font, var(--font-calligraphy));
+  font-size: var(--poem-sig-size, 3.12cqw);
+  line-height: 1.28;
+  color: var(--poem-sig-color, #7a1610);
+  text-shadow:
+    0 1px 0 rgba(255, 248, 228, 0.72),
+    0 2px 10px rgba(122, 22, 16, 0.12);
+}
+
+/* Subtle replay button matching the invitation design language */
+.poem-replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: clamp(1.1rem, 3vh, 1.75rem);
+  min-height: 40px;
+  padding: 0.45rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(199, 154, 59, 0.62);
+  background: rgba(255, 250, 240, 0.86);
+  backdrop-filter: blur(6px);
+  color: var(--color-vermilion-soft);
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -10px rgba(105, 58, 12, 0.24);
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.poem-replay:hover {
+  background: rgba(255, 250, 240, 0.98);
+  border-color: var(--color-vermilion);
+  color: var(--color-vermilion);
+}
+
+.poem-replay:focus-visible {
+  outline: 2px solid var(--color-vermilion);
+  outline-offset: 3px;
+}
+
+/* Subtle feathered masks keep lower slice transitions soft without hard rectangular box edges */
+.poem-bg-slice--baby {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 16%,
+    #000 22%,
+    #000 78%,
+    transparent 84%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 16%,
+    #000 22%,
+    #000 78%,
+    transparent 84%
+  );
+}
+
+.poem-bg-slice--side-left {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 23%,
+    transparent 28%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 23%,
+    transparent 28%
+  );
+}
+
+.poem-bg-slice--side-right {
+  -webkit-mask-image: linear-gradient(
+    to left,
+    #000 0%,
+    #000 23%,
+    transparent 28%
+  );
+  mask-image: linear-gradient(
+    to left,
+    #000 0%,
+    #000 23%,
+    transparent 28%
+  );
+}
+
+@media (max-width: 480px) {
+  .poem-section {
+    padding: 1.4rem 0.6rem 3rem;
+  }
+
+  .poem-frame-wrap {
+    width: min(95vw, 430px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poem-leaf-sway--left,
+  .poem-leaf-sway--right,
+  .poem-garland-pendulum--a,
+  .poem-garland-pendulum--b {
+    animation: none;
+  }
+
+  .poem-bg-slice,
+  .poem-decor,
+  .poem-line {
+    will-change: auto;
+  }
+}

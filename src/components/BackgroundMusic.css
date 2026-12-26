@@ -1,0 +1,133 @@
+/* Floating Traditional Bengali-Inspired Music Toggle Button */
+.music-fab-wrap {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 45;
+  display: flex;
+  align-items: center;
+}
+
+.music-fab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.4px solid rgba(199, 154, 59, 0.88);
+  background: radial-gradient(
+    circle at 34% 28%,
+    #fffdf7 0%,
+    #faeccf 56%,
+    #eccf91 100%
+  );
+  color: var(--color-vermilion-soft);
+  cursor: pointer;
+  box-shadow:
+    0 10px 24px -8px rgba(95, 22, 16, 0.36),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+  transition:
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    color 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.music-fab:hover {
+  border-color: var(--color-vermilion);
+  color: var(--color-vermilion);
+  box-shadow:
+    0 14px 28px -8px rgba(108, 22, 16, 0.44),
+    inset 0 1px 2px rgba(255, 255, 255, 0.92);
+}
+
+.music-fab:focus-visible {
+  outline: 2px solid var(--color-vermilion);
+  outline-offset: 3px;
+}
+
+.music-fab--paused {
+  opacity: 0.92;
+  color: var(--color-ink-muted);
+}
+
+.music-fab--error {
+  opacity: 0.84;
+  border-style: dashed;
+}
+
+.music-fab__ring {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 0.8px solid rgba(180, 38, 28, 0.28);
+  pointer-events: none;
+}
+
+.music-fab__halo {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.4px solid rgba(199, 154, 59, 0.62);
+  pointer-events: none;
+  animation: music-fab-pulse 2.8s ease-out infinite;
+}
+
+.music-fab__icon-disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  backface-visibility: hidden;
+}
+
+.music-fab__icon-disc--spinning {
+  animation: music-disc-spin 9s linear infinite;
+}
+
+@keyframes music-disc-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes music-fab-pulse {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.62;
+  }
+  70% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .music-fab-wrap {
+    right: max(0.8rem, env(safe-area-inset-right));
+    bottom: max(0.85rem, env(safe-area-inset-bottom));
+  }
+
+  .music-fab {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-fab__icon-disc--spinning,
+  .music-fab__halo {
+    animation: none;
+  }
+}

@@ -1,0 +1,78 @@
+.app-shell {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow-x: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 34%,
+      rgba(255, 250, 240, 0.96) 0%,
+      rgba(248, 232, 206, 0.94) 48%,
+      rgba(238, 197, 161, 0.9) 100%
+    );
+}
+
+/* Whisper-subtle handmade paper texture overlay (zero external dependencies) */
+.app-shell__grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.045;
+  transform: translateZ(0);
+  background-image:
+    radial-gradient(rgba(111, 18, 16, 0.5) 0.6px, transparent 0.6px),
+    radial-gradient(rgba(141, 99, 25, 0.45) 0.5px, transparent 0.5px);
+  background-size: 22px 22px, 17px 17px;
+  background-position: 0 0, 9px 11px;
+}
+
+/* Soft outer viewport Alpana corners uniting all invitation sections */
+.app-shell__corners {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  transform: translateZ(0);
+}
+
+.app-corner {
+  position: absolute;
+  width: clamp(64px, 18vw, 128px);
+  height: clamp(64px, 18vw, 128px);
+  opacity: 0.46;
+}
+
+.app-corner--tl {
+  top: max(0.35rem, env(safe-area-inset-top));
+  left: max(0.35rem, env(safe-area-inset-left));
+}
+
+.app-corner--tr {
+  top: max(0.35rem, env(safe-area-inset-top));
+  right: max(0.35rem, env(safe-area-inset-right));
+}
+
+.app-corner--bl {
+  bottom: max(0.35rem, env(safe-area-inset-bottom));
+  left: max(0.35rem, env(safe-area-inset-left));
+}
+
+.app-corner--br {
+  bottom: max(0.35rem, env(safe-area-inset-bottom));
+  right: max(0.35rem, env(safe-area-inset-right));
+}
+
+.app-stage-host {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  width: 100%;
+}
+
+.app-scroll-flow {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}

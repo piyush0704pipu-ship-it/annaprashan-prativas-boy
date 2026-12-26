@@ -1,0 +1,428 @@
+.envelope-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100svh;
+  padding: clamp(1.5rem, 5vh, 3.5rem) 1rem clamp(2rem, 6vh, 4rem);
+  z-index: 2;
+}
+
+.envelope-header-flourish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: min(76vw, 240px);
+  margin-bottom: clamp(1.6rem, 4.5vh, 2.8rem);
+  opacity: 0.88;
+}
+
+.envelope-header-flourish__shankha {
+  width: clamp(28px, 7.5vw, 38px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.envelope-header-flourish__lotus {
+  width: clamp(32px, 8.5vw, 44px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.envelope-header-flourish__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(199, 154, 59, 0.72),
+    transparent
+  );
+}
+
+/* Interactive envelope perspective container */
+.envelope-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(90vw, 430px);
+}
+
+.envelope-scene {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 430 / 280;
+  perspective: 1450px;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  background: transparent;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-scene:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 10px;
+  border-radius: 10px;
+}
+
+.envelope-scene--opening {
+  cursor: default;
+}
+
+.envelope-shadow {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -16px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(95, 22, 16, 0.28) 0%,
+    rgba(95, 22, 16, 0.11) 46%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.envelope-body {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  border-radius: 8px;
+}
+
+/* Layer 0: Deep vermilion inner envelope lining */
+.envelope-back {
+  position: absolute;
+  display: block;
+  inset: 0;
+  z-index: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(165deg, #741210 0%, #8e1915 48%, #6d100f 100%);
+  box-shadow: var(--shadow-envelope);
+}
+
+.envelope-back__pattern {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.envelope-back__rim {
+  position: absolute;
+  display: block;
+  inset: 0;
+  border-radius: 8px;
+  border: 1px solid rgba(231, 201, 124, 0.42);
+  pointer-events: none;
+}
+
+/* Layer 2: Cream parchment card emerging from the envelope */
+.envelope-letter {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 7%;
+  bottom: 7%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(0.75rem, 3.2vw, 1.35rem) clamp(0.75rem, 3vw, 1.25rem);
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 50% 24%, #fffcf4 0%, #faf0dc 62%, #f1dcb8 100%);
+  box-shadow:
+    0 8px 26px -8px rgba(76, 25, 19, 0.28),
+    inset 0 0 0 1px rgba(199, 154, 59, 0.58);
+  pointer-events: none;
+  text-align: center;
+}
+
+.envelope-letter__inner-frame {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(180, 38, 28, 0.24);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.envelope-letter__lotus {
+  width: clamp(32px, 9vw, 46px);
+  height: auto;
+  margin-top: clamp(0.15rem, 0.8vw, 0.35rem);
+  margin-bottom: clamp(0.2rem, 1vw, 0.45rem);
+  flex-shrink: 0;
+}
+
+.envelope-letter__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.95rem, 3.6vw, 1.32rem);
+  line-height: 1.5;
+  color: var(--color-vermilion-soft);
+  padding-block: 0.1em;
+}
+
+.envelope-letter__subline {
+  width: 46%;
+  height: 1px;
+  margin-top: 0.35rem;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(199, 154, 59, 0.8),
+    transparent
+  );
+}
+
+/* Layer 3: Front folded pocket SVG */
+.envelope-pocket {
+  position: absolute;
+  display: block;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.envelope-pocket__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Soft silk weave overlay over pocket */
+.envelope-pocket::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 240, 214, 0.03) 0px,
+      rgba(255, 240, 214, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  pointer-events: none;
+}
+
+/* Layer 4 (closed) / Layer 1 (after 90deg): Realistic 3D top flap */
+.envelope-flap {
+  position: absolute;
+  display: block;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 61.5%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.envelope-flap--behind {
+  z-index: 1;
+}
+
+.envelope-flap__face {
+  position: absolute;
+  display: block;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.envelope-flap__face--front {
+  /* No CSS drop-shadow during preserve-3d flip — avoids ghost triangle outline in WebKit/Chrome */
+  transform: translateZ(0.2px);
+}
+
+.envelope-flap__face--back {
+  transform: rotateX(180deg);
+}
+
+.envelope-flap__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Layer 5: Traditional antique-gold & vermilion lotus seal */
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: clamp(60px, 16.5vw, 78px);
+  height: clamp(60px, 16.5vw, 78px);
+  margin-left: calc(clamp(60px, 16.5vw, 78px) / -2);
+  margin-top: calc(clamp(60px, 16.5vw, 78px) / -2);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 28%,
+    #f6e1a4 0%,
+    #d4a546 42%,
+    #9f6f1d 84%,
+    #7e5312 100%
+  );
+  box-shadow:
+    0 8px 18px -4px rgba(56, 10, 8, 0.5),
+    0 2px 6px rgba(56, 10, 8, 0.34),
+    inset 0 2px 4px rgba(255, 246, 212, 0.72),
+    inset 0 -3px 6px rgba(102, 64, 10, 0.52);
+  pointer-events: none;
+}
+
+.envelope-seal::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(231, 201, 124, 0.5);
+  pointer-events: none;
+  animation: seal-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes seal-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.13);
+    opacity: 0;
+  }
+}
+
+.envelope-seal__inner {
+  width: 84%;
+  height: 84%;
+  display: block;
+}
+
+/* Warm golden glow radiating from inside when flap opens */
+.envelope-glow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 2%;
+  height: 62%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 60%,
+    rgba(255, 232, 168, 0.65) 0%,
+    rgba(238, 197, 161, 0.26) 44%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* "চিঠি খুলুন" CTA below the envelope */
+.envelope-cta-wrap {
+  margin-top: clamp(2rem, 6vh, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.envelope-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.72rem;
+  min-height: 50px;
+  padding: 0.78rem 2rem;
+  border: 1px solid rgba(199, 154, 59, 0.8);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 250, 240, 0.94) 0%,
+    rgba(247, 230, 200, 0.92) 100%
+  );
+  color: var(--color-vermilion-soft);
+  font-family: var(--font-ui);
+  font-size: clamp(1.06rem, 3.8vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+  box-shadow:
+    0 10px 24px -10px rgba(95, 22, 16, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.envelope-cta:hover {
+  border-color: var(--color-vermilion);
+  box-shadow:
+    0 14px 28px -10px rgba(140, 28, 22, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.envelope-cta:focus-visible {
+  outline: 2px solid var(--color-vermilion);
+  outline-offset: 4px;
+}
+
+.envelope-cta__dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-gold);
+  transform: rotate(45deg);
+  border-radius: 1px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(180, 38, 28, 0.14);
+}
+
+.envelope-cta__text {
+  display: inline-block;
+  padding-block: 0.06em;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .envelope-scene:not(.envelope-scene--opening):hover .envelope-seal {
+    box-shadow:
+      0 10px 22px -4px rgba(56, 10, 8, 0.56),
+      0 0 18px rgba(231, 201, 124, 0.55),
+      inset 0 2px 4px rgba(255, 246, 212, 0.82),
+      inset 0 -3px 6px rgba(102, 64, 10, 0.48);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-seal::before {
+    animation: none;
+  }
+}

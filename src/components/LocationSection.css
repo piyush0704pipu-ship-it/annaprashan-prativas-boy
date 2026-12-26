@@ -1,0 +1,412 @@
+.location-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: clamp(1rem, 3vh, 2rem) clamp(0.75rem, 3.5vw, 1.5rem)
+    max(clamp(3.25rem, 8vh, 5rem), calc(2rem + env(safe-area-inset-bottom)));
+  z-index: 2;
+}
+
+.location-card {
+  position: relative;
+  width: min(94vw, 560px);
+  padding: clamp(2.1rem, 5.8vw, 3rem) clamp(1.05rem, 4.4vw, 2.25rem) clamp(1.85rem, 4.8vw, 2.5rem);
+  border-radius: 14px;
+  background: radial-gradient(
+    circle at 50% 34%,
+    #fffdf7 0%,
+    #fcf2dc 58%,
+    #f4dec0 100%
+  );
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 0 1px rgba(199, 154, 59, 0.52);
+  overflow: hidden;
+  text-align: center;
+  backface-visibility: hidden;
+}
+
+.location-card__border-outer {
+  position: absolute;
+  inset: clamp(8px, 1.8vw, 12px);
+  border: 1.2px solid rgba(199, 154, 59, 0.58);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.location-card__border-inner {
+  position: absolute;
+  inset: clamp(13px, 2.6vw, 18px);
+  border: 0.75px solid rgba(180, 38, 28, 0.24);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+.location-card__corner {
+  position: absolute;
+  width: clamp(44px, 11vw, 68px);
+  height: clamp(44px, 11vw, 68px);
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.location-card__corner--tl {
+  top: clamp(10px, 2vw, 15px);
+  left: clamp(10px, 2vw, 15px);
+}
+
+.location-card__corner--tr {
+  top: clamp(10px, 2vw, 15px);
+  right: clamp(10px, 2vw, 15px);
+}
+
+.location-card__corner--bl {
+  bottom: clamp(10px, 2vw, 15px);
+  left: clamp(10px, 2vw, 15px);
+}
+
+.location-card__corner--br {
+  bottom: clamp(10px, 2vw, 15px);
+  right: clamp(10px, 2vw, 15px);
+}
+
+.location-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.location-pin-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(50px, 12vw, 62px);
+  height: clamp(50px, 12vw, 62px);
+  margin-bottom: 0.75rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffaf0 0%, #f5dfb0 65%, #e6c278 100%);
+  border: 1.4px solid rgba(199, 154, 59, 0.85);
+  box-shadow:
+    0 10px 22px -10px rgba(105, 42, 12, 0.34),
+    inset 0 2px 4px rgba(255, 252, 244, 0.9);
+  color: var(--color-vermilion-soft);
+}
+
+.location-pin-icon {
+  width: clamp(24px, 5.8vw, 30px);
+  height: clamp(24px, 5.8vw, 30px);
+}
+
+.location-heading {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(1.75rem, 6.2vw, 2.45rem);
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--color-vermilion-soft);
+  text-shadow: 0 1px 0 rgba(255, 244, 218, 0.8);
+  padding-inline: 0.1em;
+}
+
+.location-support {
+  max-width: 30ch;
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.94rem, 3.1vw, 1.08rem);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.location-venue {
+  margin-top: 0.85rem;
+  padding: 0.6rem 1.05rem;
+  border-radius: 8px;
+  border: 1px solid rgba(199, 154, 59, 0.45);
+  background: rgba(255, 250, 238, 0.78);
+}
+
+.location-venue__name {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3.4vw, 1.16rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--color-vermilion-deep);
+}
+
+.location-venue__address {
+  margin-top: 0.2rem;
+  font-family: var(--font-ui);
+  font-size: clamp(0.88rem, 2.9vw, 0.98rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+  white-space: pre-line;
+}
+
+/* Rounded antique-gold Google Maps cutout container */
+.location-map-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-top: 1.2rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(199, 154, 59, 0.72);
+  background: #fbf0d9;
+  box-shadow:
+    0 14px 28px -16px rgba(95, 22, 16, 0.34),
+    inset 0 0 0 1px rgba(255, 250, 238, 0.6);
+}
+
+.location-map-iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Tasteful clickable map preview shown until a verified Google Maps embed URL is configured */
+.location-map-preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: var(--color-vermilion-soft);
+}
+
+.location-map-preview__grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.location-map-preview__marker {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  transform: translateY(-10px);
+  filter: drop-shadow(0 6px 10px rgba(95, 22, 16, 0.28));
+  transition: transform 0.28s ease;
+}
+
+.location-map-preview:hover .location-map-preview__marker,
+.location-map-preview:focus-visible .location-map-preview__marker {
+  transform: translateY(-15px) scale(1.06);
+}
+
+.location-map-preview__badge {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.94);
+  border: 1px solid rgba(199, 154, 59, 0.72);
+  color: var(--color-vermilion-deep);
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px -8px rgba(95, 22, 16, 0.32);
+}
+
+.location-map-preview:focus-visible {
+  outline: 2px solid var(--color-vermilion);
+  outline-offset: -3px;
+}
+
+/* Visible, readable, clickable Google Maps URL directly beneath the map */
+.location-url-box {
+  width: 100%;
+  margin-top: 0.85rem;
+  padding: 0.62rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(199, 154, 59, 0.5);
+  background: rgba(255, 250, 238, 0.85);
+}
+
+.location-url-link {
+  display: inline-block;
+  max-width: 100%;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: clamp(0.76rem, 2.5vw, 0.86rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-vermilion-deep);
+  text-decoration: underline;
+  text-decoration-color: rgba(180, 38, 28, 0.38);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.location-url-link:hover {
+  color: var(--color-vermilion);
+  text-decoration-color: var(--color-vermilion);
+}
+
+.location-url-link:focus-visible {
+  outline: 2px solid var(--color-vermilion);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Buttons row */
+.location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: 100%;
+  margin-top: 1.05rem;
+}
+
+.location-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.72rem 1.38rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: clamp(0.94rem, 3vw, 1.02rem);
+  font-weight: 600;
+  line-height: 1.38;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.24s ease,
+    box-shadow 0.24s ease,
+    border-color 0.24s ease,
+    color 0.24s ease;
+}
+
+.location-button--primary {
+  border: 1.2px solid rgba(231, 201, 124, 0.85);
+  background: linear-gradient(180deg, #bf2c21 0%, #971c15 100%);
+  color: #fff8ea;
+  box-shadow:
+    0 12px 24px -10px rgba(108, 22, 16, 0.42),
+    inset 0 1px 0 rgba(255, 238, 206, 0.35);
+}
+
+.location-button--primary:hover {
+  background: linear-gradient(180deg, #cc3327 0%, #a52018 100%);
+  border-color: #f3e0ab;
+  box-shadow:
+    0 16px 28px -10px rgba(120, 24, 18, 0.48),
+    inset 0 1px 0 rgba(255, 244, 218, 0.45);
+}
+
+.location-button--secondary {
+  border: 1.25px solid rgba(199, 154, 59, 0.78);
+  background: rgba(255, 250, 240, 0.94);
+  color: var(--color-vermilion-deep);
+  box-shadow:
+    0 8px 18px -10px rgba(105, 42, 12, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.location-button--secondary:hover {
+  background: #fffdf7;
+  border-color: var(--color-vermilion);
+  color: var(--color-vermilion);
+}
+
+.location-button:focus-visible {
+  outline: 2px solid var(--color-vermilion);
+  outline-offset: 3px;
+}
+
+/* Reserved height prevents any layout jump when confirmation message appears */
+.location-feedback-slot {
+  min-height: 1.7rem;
+  margin-top: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.location-feedback {
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.location-feedback--success {
+  color: #1f6b3a;
+}
+
+.location-feedback--error {
+  color: var(--color-vermilion);
+}
+
+.invitation-closing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: min(74vw, 260px);
+  margin-top: clamp(2rem, 5vh, 3rem);
+  opacity: 0.78;
+}
+
+.invitation-closing__shankha {
+  width: clamp(26px, 6.8vw, 34px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.invitation-closing__lotus {
+  width: clamp(34px, 8.8vw, 44px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.invitation-closing__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(199, 154, 59, 0.72),
+    transparent
+  );
+}
+
+@media (max-width: 480px) {
+  .location-map-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .location-actions {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .location-button {
+    width: 100%;
+    max-width: 280px;
+  }
+}

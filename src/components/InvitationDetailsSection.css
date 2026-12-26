@@ -1,0 +1,832 @@
+.invitation-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100svh;
+  padding: clamp(2.25rem, 6vh, 4.5rem) clamp(0.75rem, 3.5vw, 1.5rem) clamp(3.5rem, 8vh, 5.5rem);
+  z-index: 2;
+}
+
+.invitation-frame-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(94vw, 560px);
+}
+
+/* Container-query context keeps all Bengali headings & editable fields locked inside ornate frames */
+.invitation-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 682 / 1024;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 10px;
+  /* Sampled warm parchment cream matching IMAGE 1 */
+  background: radial-gradient(
+    circle at 50% 42%,
+    #feeab8 0%,
+    #fce4aa 56%,
+    #f6d794 100%
+  );
+  box-shadow:
+    0 26px 64px -22px rgba(105, 42, 12, 0.34),
+    0 8px 24px -10px rgba(105, 42, 12, 0.18),
+    inset 0 0 0 1px rgba(199, 154, 59, 0.38);
+  isolation: isolate;
+}
+
+/* Full-bleed pixel-exact slices share the single cached invitation-base.jpg */
+.inv-slice {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.inv-slice > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ----------------------------------------------------------------------
+ * Soft Feathered Masks (iOS Safari / Android Chrome / Desktop safe)
+ * Zero hard rectangular wipe edges during transitions!
+ * ---------------------------------------------------------------------- */
+
+/* Phase 1 — Outer crimson & gold borders (top arch, left & right vine strips) */
+.inv-slice--border-top {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 4.2%, transparent 9.4%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 4.2%, transparent 9.4%);
+}
+
+.inv-slice--border-left {
+  clip-path: inset(0% 85% 23.5% 0%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 5.4%, transparent 11.4%);
+  mask-image: linear-gradient(to right, #000 0%, #000 5.4%, transparent 11.4%);
+}
+
+.inv-slice--border-right {
+  clip-path: inset(0% 0% 23.5% 85%);
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 5.4%, transparent 11.4%);
+  mask-image: linear-gradient(to left, #000 0%, #000 5.4%, transparent 11.4%);
+}
+
+/* Phase 2 — Upper marigold garland, hanging brass lamps, subtle mid blossom */
+.inv-slice--garland {
+  -webkit-mask-image: radial-gradient(
+    ellipse 44% 17.5% at 50% 0%,
+    #000 66%,
+    rgba(0, 0, 0, 0.85) 82%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 44% 17.5% at 50% 0%,
+    #000 66%,
+    rgba(0, 0, 0, 0.85) 82%,
+    transparent 100%
+  );
+}
+
+.inv-slice--lamp-left {
+  -webkit-mask-image: radial-gradient(
+    ellipse 10.6% 13.6% at 11.6% 13.4%,
+    #000 66%,
+    rgba(0, 0, 0, 0.82) 82%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 10.6% 13.6% at 11.6% 13.4%,
+    #000 66%,
+    rgba(0, 0, 0, 0.82) 82%,
+    transparent 100%
+  );
+}
+
+.inv-slice--lamp-right {
+  -webkit-mask-image: radial-gradient(
+    ellipse 10.6% 13.6% at 88.4% 13.4%,
+    #000 66%,
+    rgba(0, 0, 0, 0.82) 82%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 10.6% 13.6% at 88.4% 13.4%,
+    #000 66%,
+    rgba(0, 0, 0, 0.82) 82%,
+    transparent 100%
+  );
+}
+
+.inv-slice--mid-floral {
+  -webkit-mask-image: radial-gradient(
+    ellipse 5.5% 5.5% at 53.0% 31.2%,
+    #000 58%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 5.5% 5.5% at 53.0% 31.2%,
+    #000 58%,
+    transparent 100%
+  );
+}
+
+/* Phase 3 — Main family illustration (wide feathered ellipse blends softly into cream) */
+.inv-slice--family {
+  -webkit-mask-image: radial-gradient(
+    ellipse 41% 31% at 30.8% 43.2%,
+    #000 62%,
+    rgba(0, 0, 0, 0.82) 78%,
+    transparent 99%
+  );
+  mask-image: radial-gradient(
+    ellipse 41% 31% at 30.8% 43.2%,
+    #000 62%,
+    rgba(0, 0, 0, 0.82) 78%,
+    transparent 99%
+  );
+}
+
+/* Phase 4 — Individual decorative frames in exact requested sequence */
+.inv-slice--frame-baby {
+  -webkit-mask-image: radial-gradient(
+    ellipse 24.5% 16.5% at 77.0% 35.8%,
+    #000 72%,
+    rgba(0, 0, 0, 0.85) 86%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 24.5% 16.5% at 77.0% 35.8%,
+    #000 72%,
+    rgba(0, 0, 0, 0.85) 86%,
+    transparent 100%
+  );
+}
+
+.inv-slice--frame-date {
+  -webkit-mask-image: radial-gradient(
+    ellipse 24.5% 5.4% at 76.8% 52.8%,
+    #000 72%,
+    rgba(0, 0, 0, 0.82) 86%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 24.5% 5.4% at 76.8% 52.8%,
+    #000 72%,
+    rgba(0, 0, 0, 0.82) 86%,
+    transparent 100%
+  );
+}
+
+.inv-slice--frame-location {
+  -webkit-mask-image: radial-gradient(
+    ellipse 24.5% 6.9% at 76.8% 60.8%,
+    #000 72%,
+    rgba(0, 0, 0, 0.84) 86%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 24.5% 6.9% at 76.8% 60.8%,
+    #000 72%,
+    rgba(0, 0, 0, 0.84) 86%,
+    transparent 100%
+  );
+}
+
+.inv-slice--box-1 {
+  -webkit-mask-image: radial-gradient(
+    ellipse 17.6% 7.4% at 18.2% 71.9%,
+    #000 72%,
+    rgba(0, 0, 0, 0.84) 86%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 17.6% 7.4% at 18.2% 71.9%,
+    #000 72%,
+    rgba(0, 0, 0, 0.84) 86%,
+    transparent 100%
+  );
+}
+
+.inv-slice--box-2 {
+  -webkit-mask-image: radial-gradient(
+    ellipse 17.6% 7.4% at 50.0% 71.9%,
+    #000 72%,
+    rgba(0, 0, 0, 0.84) 86%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 17.6% 7.4% at 50.0% 71.9%,
+    #000 72%,
+    rgba(0, 0, 0, 0.84) 86%,
+    transparent 100%
+  );
+}
+
+.inv-slice--box-3 {
+  -webkit-mask-image: radial-gradient(
+    ellipse 17.6% 7.4% at 81.8% 71.9%,
+    #000 72%,
+    rgba(0, 0, 0, 0.84) 86%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 17.6% 7.4% at 81.8% 71.9%,
+    #000 72%,
+    rgba(0, 0, 0, 0.84) 86%,
+    transparent 100%
+  );
+}
+
+/* Soft top-feathered lower frame + brass floor lamp + rice bowl */
+.inv-slice--bottom {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 74.6%,
+    rgba(0, 0, 0, 0.86) 78.6%,
+    #000 81.2%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 74.6%,
+    rgba(0, 0, 0, 0.86) 78.6%,
+    #000 81.2%,
+    #000 100%
+  );
+}
+
+/* Settled full artwork lock ensures zero hairline seams across all DPIs & zoom levels */
+.inv-final-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9;
+  pointer-events: none;
+  user-select: none;
+}
+
+.inv-final-plate > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Gentle continuous breeze sway on the two hanging marigold drops (zero ghosting) */
+.inv-tassel-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+}
+
+.inv-tassel-patch,
+.inv-tassel-fg {
+  position: absolute;
+  top: 7.23%;
+  width: 5.87%;
+  height: 7.23%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+.inv-tassel-patch--left,
+.inv-tassel-fg--left {
+  left: 20.23%;
+}
+
+.inv-tassel-patch--right,
+.inv-tassel-fg--right {
+  left: 74.05%;
+}
+
+.inv-tassel-fg {
+  transform-origin: 50% 4%;
+  will-change: transform;
+}
+
+.inv-tassel-fg--left {
+  animation: inv-tassel-breeze 6.4s ease-in-out infinite;
+}
+
+.inv-tassel-fg--right {
+  animation: inv-tassel-breeze 7.3s ease-in-out -2.1s infinite;
+}
+
+@keyframes inv-tassel-breeze {
+  0%,
+  100% {
+    transform: rotate(-1.15deg);
+  }
+  50% {
+    transform: rotate(1.35deg);
+  }
+}
+
+/* Soft warm breathing flame glows aligned to the 3 brass oil lamps (no blend-mode flicker) */
+.inv-lamp-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 242, 184, 0.34) 0%,
+    rgba(247, 178, 72, 0.14) 44%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 10;
+  animation: inv-flame-breathe 3.8s ease-in-out infinite;
+}
+
+.inv-lamp-glow--left {
+  left: 3.5%;
+  top: 11.2%;
+  width: 15.5%;
+  height: 9.5%;
+  animation-delay: 0.2s;
+}
+
+.inv-lamp-glow--right {
+  left: 81.2%;
+  top: 11.2%;
+  width: 15.5%;
+  height: 9.5%;
+  animation-delay: 1.1s;
+  animation-duration: 4.2s;
+}
+
+.inv-lamp-glow--bottom {
+  left: 1.0%;
+  top: 76.2%;
+  width: 16.5%;
+  height: 9.0%;
+  animation-delay: 0.7s;
+  animation-duration: 3.9s;
+}
+
+@keyframes inv-flame-breathe {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: scale(0.96);
+  }
+  42% {
+    opacity: 0.66;
+    transform: scale(1.04);
+  }
+  70% {
+    opacity: 0.44;
+    transform: scale(0.98);
+  }
+}
+
+/* Whisper-soft golden light reflection sweeping gently across ornate frames */
+.inv-gold-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+  background: linear-gradient(
+    114deg,
+    transparent 34%,
+    rgba(255, 244, 206, 0.2) 48%,
+    rgba(235, 194, 102, 0.08) 54%,
+    transparent 68%
+  );
+  transform: translateX(-115%);
+  animation: inv-gold-reflection 10s ease-in-out 6s infinite;
+}
+
+@keyframes inv-gold-reflection {
+  0%,
+  68% {
+    transform: translateX(-115%);
+  }
+  100% {
+    transform: translateX(115%);
+  }
+}
+
+/* ----------------------------------------------------------------------
+ * PHASE 5 — Editable Bengali HTML Text Layer
+ * Exact frame coordinates verified against IMAGE 1 (682x1024)
+ * ---------------------------------------------------------------------- */
+.inv-text-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: auto;
+}
+
+.inv-slot {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 0.35cqw;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Shared SVG ornament sizing */
+.inv-flourish {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.inv-mini-dots {
+  display: block;
+  width: 11cqw;
+  height: auto;
+}
+
+.inv-inline-ornament {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1cqw;
+}
+
+.inv-dot-light,
+.inv-dot-gold {
+  display: inline-block;
+  width: 0.9cqw;
+  height: 0.9cqw;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.inv-dot-light {
+  background: rgba(255, 232, 174, 0.85);
+}
+
+.inv-dot-gold {
+  background: rgba(176, 126, 36, 0.8);
+}
+
+/* A. Top central heading ("শুভ অন্নপ্রাশন" + traditional short heading) */
+.inv-slot--top {
+  left: 26.2%;
+  top: 10.0%;
+  width: 47.6%;
+  height: 10.6%;
+  gap: 0.25cqw;
+  padding: 0.15cqw;
+}
+
+.inv-top-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  line-height: 1;
+}
+
+.inv-top-eyebrow {
+  display: block;
+  font-family: var(--inv-body-font, var(--font-display));
+  font-size: clamp(0.58rem, 2.35cqw, 0.94rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--inv-accent-color, #871710);
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.72);
+}
+
+.inv-top-main {
+  display: block;
+  font-family: var(--inv-heading-font, var(--font-calligraphy));
+  font-size: clamp(1.06rem, 5.25cqw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.18;
+  padding-bottom: 0.06em;
+  color: var(--inv-ink-color, #6b140f);
+  text-shadow: 0 1px 0 rgba(248, 224, 158, 0.8);
+}
+
+.inv-slot--has-msg .inv-top-main {
+  font-size: clamp(0.95rem, 4.4cqw, 1.72rem);
+}
+
+.inv-top-divider-wrap {
+  width: 24cqw;
+  max-width: 132px;
+}
+
+.inv-top-subtitle {
+  font-family: var(--inv-body-font, var(--font-display));
+  font-size: clamp(0.52rem, 2.15cqw, 0.84rem);
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--inv-ink-color, #6b140f);
+}
+
+.inv-message {
+  font-family: var(--inv-body-font, var(--font-display));
+  font-size: clamp(0.5rem, 1.9cqw, 0.78rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--inv-ink-color, #6b140f);
+  white-space: pre-line;
+}
+
+/* B. Large upper golden frame — "আমাদের আদরের" + editable babyName + "অন্নপ্রাশন" */
+.inv-slot--baby-name {
+  left: 60.5%;
+  top: 28.4%;
+  width: 32.6%;
+  height: 15.2%;
+  justify-content: space-between;
+  padding: 1.8cqw 1cqw 1.6cqw;
+}
+
+.inv-baby-top {
+  font-family: var(--inv-body-font, var(--font-display));
+  font-size: clamp(0.56rem, 2.55cqw, 1.04rem);
+  font-weight: 600;
+  line-height: 1.24;
+  color: var(--inv-ink-color, #6b140f);
+}
+
+.inv-baby-empty-slot {
+  width: 22cqw;
+  max-width: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.72;
+}
+
+.inv-baby-name {
+  font-family: var(--inv-heading-font, var(--font-calligraphy));
+  font-size: clamp(0.9rem, 4.9cqw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.22;
+  color: var(--inv-accent-color, #871710);
+  text-shadow: 0 1px 0 rgba(250, 228, 168, 0.75);
+  white-space: pre-line;
+}
+
+/* Also give tiny generous bottom room for Galada descenders inside Frame B */
+.inv-baby-bottom {
+  font-family: var(--inv-heading-font, var(--font-calligraphy));
+  font-size: clamp(0.74rem, 3.65cqw, 1.48rem);
+  font-weight: 400;
+  line-height: 1.24;
+  padding-bottom: 0.05em;
+  color: var(--inv-ink-color, #6b140f);
+  text-shadow: 0 1px 0 rgba(250, 228, 168, 0.72);
+}
+
+/* C. Red horizontal frame — "অনুষ্ঠানের তারিখ" + editable date/day */
+.inv-slot--date {
+  left: 60.4%;
+  top: 50.4%;
+  width: 32.8%;
+  height: 5.1%;
+  gap: 0.06cqw;
+  padding: 0.1cqw 0.35cqw;
+}
+
+.inv-date-label {
+  font-family: var(--inv-body-font, var(--font-display));
+  font-size: clamp(0.52rem, 2.25cqw, 0.9rem);
+  font-weight: 600;
+  line-height: 1.16;
+  color: var(--inv-light-color, #fff4d4);
+  text-shadow: 0 1px 2px rgba(62, 8, 6, 0.45);
+}
+
+.inv-slot--has-date .inv-date-label {
+  font-size: clamp(0.38rem, 1.32cqw, 0.54rem);
+  line-height: 1.05;
+  opacity: 0.92;
+}
+
+.inv-date-primary {
+  font-family: var(--inv-ui-font, var(--font-ui));
+  font-size: clamp(0.5rem, 1.98cqw, 0.82rem);
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--inv-light-color, #fff4d4);
+}
+
+.inv-date-day {
+  font-family: var(--inv-ui-font, var(--font-ui));
+  font-size: clamp(0.38rem, 1.3cqw, 0.54rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--inv-light-color, #fff4d4);
+  opacity: 0.94;
+}
+
+/* D. Small golden frame — "অনুষ্ঠানের স্থান" + editable location */
+.inv-slot--location {
+  left: 60.5%;
+  top: 58.6%;
+  width: 32.5%;
+  height: 5.6%;
+  gap: 0.16cqw;
+}
+
+.inv-location-label {
+  font-family: var(--inv-body-font, var(--font-display));
+  font-size: clamp(0.54rem, 2.35cqw, 0.95rem);
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--inv-ink-color, #6b140f);
+}
+
+.inv-slot--has-location .inv-location-label {
+  font-size: clamp(0.46rem, 1.68cqw, 0.68rem);
+  color: var(--inv-accent-color, #871710);
+}
+
+.inv-location {
+  font-family: var(--inv-body-font, var(--font-display));
+  font-size: clamp(0.52rem, 2.15cqw, 0.88rem);
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--inv-ink-color, #6b140f);
+  white-space: pre-line;
+}
+
+/* E. Three separate family-information boxes */
+.inv-slot--family-left {
+  left: 6.4%;
+  top: 68.5%;
+  width: 24.0%;
+  height: 6.5%;
+  gap: 0.28cqw;
+}
+
+.inv-slot--family-center {
+  left: 37.8%;
+  top: 68.5%;
+  width: 24.0%;
+  height: 6.5%;
+  gap: 0.28cqw;
+}
+
+.inv-slot--family-right {
+  left: 69.2%;
+  top: 68.5%;
+  width: 24.0%;
+  height: 6.5%;
+  gap: 0.28cqw;
+}
+
+.inv-family-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+}
+
+.inv-family-role {
+  font-family: var(--inv-body-font, var(--font-display));
+  font-size: clamp(0.5rem, 2.25cqw, 0.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--inv-accent-color, #871710);
+}
+
+.inv-slot--has-names {
+  gap: 0.1cqw;
+  padding: 0.16cqw 0.25cqw;
+}
+
+.inv-slot--has-names .inv-family-role {
+  font-size: clamp(0.38rem, 1.28cqw, 0.54rem);
+  line-height: 1.06;
+}
+
+.inv-family-name {
+  font-family: var(--inv-body-font, var(--font-display));
+  font-size: clamp(0.4rem, 1.48cqw, 0.64rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--inv-ink-color, #6b140f);
+}
+
+/* F. Large bottom blessing frame — "সাদর আমন্ত্রণ" + editable blessingMessage */
+.inv-slot--blessing {
+  left: 22.8%;
+  top: 79.8%;
+  width: 54.4%;
+  height: 10.8%;
+  justify-content: flex-start;
+  padding-top: 1.65cqw;
+  gap: 0.6cqw;
+}
+
+.inv-slot--has-blessing {
+  justify-content: center;
+  padding-top: 0.6cqw;
+  gap: 0.45cqw;
+}
+
+.inv-blessing-heading {
+  font-family: var(--inv-body-font, var(--font-display));
+  font-size: clamp(0.62rem, 2.8cqw, 1.14rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--inv-accent-color, #871710);
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.7);
+}
+
+.inv-blessing-divider-wrap {
+  width: 26cqw;
+  max-width: 132px;
+}
+
+.inv-blessing {
+  font-family: var(--inv-body-font, var(--font-display));
+  font-size: clamp(0.54rem, 2.02cqw, 0.84rem);
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--inv-ink-color, #6b140f);
+  white-space: pre-line;
+}
+
+/* Discreet replay button matching the rest of the website */
+.invitation-replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: clamp(1.1rem, 3vh, 1.75rem);
+  min-height: 40px;
+  padding: 0.45rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(199, 154, 59, 0.62);
+  background: rgba(255, 250, 240, 0.86);
+  backdrop-filter: blur(6px);
+  color: var(--color-vermilion-soft);
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -10px rgba(105, 42, 12, 0.24);
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.invitation-replay:hover {
+  background: rgba(255, 250, 240, 0.98);
+  border-color: var(--color-vermilion);
+  color: var(--color-vermilion);
+}
+
+.invitation-replay:focus-visible {
+  outline: 2px solid var(--color-vermilion);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .invitation-section {
+    padding: 1.5rem 0.6rem 3.25rem;
+  }
+
+  .invitation-frame-wrap {
+    width: min(95vw, 440px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inv-lamp-glow,
+  .inv-gold-sheen,
+  .inv-tassel-fg {
+    animation: none;
+  }
+
+  .inv-slice,
+  .inv-tassel-fg {
+    will-change: auto;
+  }
+}

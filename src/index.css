@@ -1,0 +1,94 @@
+@import '@fontsource/galada/bengali-400.css';
+@import '@fontsource/noto-serif-bengali/bengali-500.css';
+@import '@fontsource/noto-serif-bengali/bengali-600.css';
+@import '@fontsource/noto-serif-bengali/bengali-700.css';
+@import '@fontsource/hind-siliguri/bengali-500.css';
+@import '@fontsource/hind-siliguri/bengali-600.css';
+
+:root {
+  /* Traditional Bengali Annaprashan Palette */
+  --color-vermilion: #b4261c;
+  --color-vermilion-bright: #c93728;
+  --color-vermilion-soft: #9c1f18;
+  --color-vermilion-deep: #6f1210;
+  --color-sindoor: #c12b1f;
+
+  --color-cream: #fcf4e6;
+  --color-cream-soft: #fffaf0;
+  --color-cream-warm: #f6e6cc;
+
+  --color-peach: #eec5a1;
+  --color-peach-soft: #f6dec5;
+  --color-peach-blush: #e8b08a;
+
+  --color-gold: #c79a3b;
+  --color-gold-light: #e7c97c;
+  --color-gold-pale: #f3e0ab;
+  --color-gold-deep: #8d6319;
+
+  --color-ink: #4c1913;
+  --color-ink-muted: #7e372a;
+
+  /* Self-hosted Bengali Typography */
+  --font-display: 'Noto Serif Bengali', Georgia, 'Times New Roman', serif;
+  --font-calligraphy: 'Galada', 'Noto Serif Bengali', cursive;
+  --font-ui: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+
+  /* Elevation */
+  --shadow-envelope:
+    0 24px 48px -16px rgba(95, 22, 16, 0.34),
+    0 10px 20px -10px rgba(95, 22, 16, 0.22);
+  --shadow-card:
+    0 26px 64px -22px rgba(95, 22, 16, 0.24),
+    0 8px 22px -12px rgba(141, 99, 25, 0.18);
+
+  color-scheme: light;
+  font-family: var(--font-ui);
+  color: var(--color-ink);
+  background-color: var(--color-cream-warm);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--color-cream-warm);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100svh;
+  width: 100%;
+}
+
+button {
+  font-family: inherit;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+/* Preserve natural Bengali glyph joining & matra clearance */
+:lang(bn) {
+  letter-spacing: 0;
+  word-spacing: normal;
+}

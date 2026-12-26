@@ -1,0 +1,97 @@
+.alpana-corner {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.alpana-corner--tr {
+  transform: scaleX(-1);
+}
+
+.alpana-corner--bl {
+  transform: scaleY(-1);
+}
+
+.alpana-corner--br {
+  transform: scale(-1, -1);
+}
+
+.lotus-crest {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.shankha-motif {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.shankha-motif--flipped {
+  transform: scaleX(-1);
+}
+
+.alpana-halo {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  animation: alpana-halo-rotate 96s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes alpana-halo-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ornament-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ornament-rule__line {
+  flex: 1;
+  max-width: 7.5rem;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(199, 154, 59, 0.55) 45%,
+    rgba(180, 38, 28, 0.45) 100%
+  );
+}
+
+.ornament-rule__line--right {
+  background: linear-gradient(
+    90deg,
+    rgba(180, 38, 28, 0.45) 0%,
+    rgba(199, 154, 59, 0.55) 55%,
+    transparent 100%
+  );
+}
+
+.ornament-rule__diamond {
+  width: 5px;
+  height: 5px;
+  background: var(--color-gold);
+  transform: rotate(45deg);
+  border-radius: 1px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alpana-halo {
+    animation: none;
+  }
+}
